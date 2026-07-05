@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Miel Naturel Ganoun — MielNaturel.ma
 
-## Getting Started
+Premium landing page for **Miel Naturel Ganoun**, a Moroccan artisanal honey
+brand with two physical stores and a wholesale business.
 
-First, run the development server:
+Built with **Next.js 15 (App Router) + TypeScript + Tailwind CSS v4**.
+All photography was generated with **Higgsfield** (marketing_studio_image for
+the hero shot, z_image for the rest) with a consistent warm-golden, Moroccan
+artisanal art direction, then optimized to WebP.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Stack
+
+- Next.js 15, React 19, TypeScript
+- Tailwind CSS v4 (design tokens in `src/app/globals.css` via `@theme`)
+- `next/font` — Amiri (display) + Cairo (body), Arabic-first RTL layout
+- `next/image` for responsive, lazy, AVIF/WebP-optimized images
+- Zero client-side dependencies beyond React — every effect is hand-rolled in
+  `src/components/fx/`: custom cursor, scroll progress bar, hero particle
+  canvas, scroll parallax, 3D tilt cards with glare, magnetic CTAs, count-up
+  stats — plus a CSS marquee band, film grain, ghost display words, and a
+  staged hero entrance. All of it honors `prefers-reduced-motion`.
+- Product labels: the Arabic product names are typeset in Amiri (the site's
+  display font) onto Higgsfield-generated blank-label jar photos via
+  Pillow + arabic-reshaper — pixel-perfect Arabic, no AI text garbling.
+
+## Structure
+
+```
+src/
+  app/
+    layout.tsx      # RTL html, fonts, SEO metadata, Open Graph, robots
+    page.tsx        # section composition + JSON-LD (Organization, 2 Stores,
+                    # WebSite, product ItemList)
+    globals.css     # brand palette, keyframes, reveal + map styles
+    sitemap.ts      # /sitemap.xml
+    robots.ts       # /robots.txt
+  components/       # Navbar, Hero, TrustBar, Products, Story, Services,
+                    # Testimonials, Stores, ContactCTA, Footer,
+                    # WhatsAppButton, Reveal, SectionHeading, icons
+  lib/
+    site.ts         # brand, WhatsApp, store locations (coords + embed URLs)
+    products.ts     # the 6 honey varieties
+public/images/      # Higgsfield-generated WebP assets + og.jpg
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Business data
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- WhatsApp: [+212 652-273665](https://wa.me/212652273665) — floating button on
+  every page, plus per-product prefilled order messages.
+- Stores: two locations rendered with responsive Google Maps embeds and
+  "Open in Google Maps" buttons (`src/lib/site.ts`).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Develop
 
-## Learn More
+```bash
+npm install
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy (Vercel)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Push to a Git repo and import in Vercel — zero config needed. Update
+`site.url` in `src/lib/site.ts` if the production domain differs from
+`https://mielnaturel.ma`.
