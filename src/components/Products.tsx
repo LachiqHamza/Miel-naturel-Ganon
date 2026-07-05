@@ -31,13 +31,10 @@ export default function Products() {
 
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((product, i) => (
-            <Reveal
-              key={product.id}
-              delay={(i % 3) * 130}
-              className={i % 3 === 1 ? "lg:translate-y-10" : ""}
-            >
-              <TiltCard max={7} className="h-full rounded-3xl">
-                <article className="group flex h-full flex-col overflow-hidden rounded-3xl bg-cream shadow-card transition-shadow duration-500 hover:shadow-luxe">
+            <Reveal key={product.id} delay={(i % 3) * 130}>
+              <div className={i % 3 === 1 ? "lg:translate-y-10" : ""}>
+                <TiltCard max={7} className="anim-border h-full rounded-3xl">
+                  <article className="glow-hover group flex h-full flex-col overflow-hidden rounded-3xl bg-cream shadow-card">
                   <div className="shine relative aspect-[4/5] overflow-hidden">
                     <Image
                       src={product.image}
@@ -91,8 +88,9 @@ export default function Products() {
                       اطلب هذا العسل
                     </a>
                   </div>
-                </article>
-              </TiltCard>
+                  </article>
+                </TiltCard>
+              </div>
             </Reveal>
           ))}
         </div>

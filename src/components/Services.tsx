@@ -34,7 +34,7 @@ export default function Services() {
 
         <div className="grid gap-8 lg:grid-cols-2">
           <Reveal>
-            <TiltCard max={4} className="h-full rounded-3xl">
+            <TiltCard max={4} className="gsap-rise anim-border h-full rounded-3xl">
               <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-cocoa/60 shadow-luxe backdrop-blur-sm">
                 <div className="shine relative aspect-[16/9] overflow-hidden">
                   <Image
@@ -78,7 +78,7 @@ export default function Services() {
           </Reveal>
 
           <Reveal delay={150}>
-            <TiltCard max={4} className="h-full rounded-3xl">
+            <TiltCard max={4} className="gsap-rise anim-border h-full rounded-3xl">
               <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-cocoa/60 shadow-luxe backdrop-blur-sm">
                 <div className="shine relative aspect-[16/9] overflow-hidden">
                   <Image

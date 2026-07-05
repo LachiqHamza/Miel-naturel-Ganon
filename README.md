@@ -14,14 +14,20 @@ artisanal art direction, then optimized to WebP.
 - Tailwind CSS v4 (design tokens in `src/app/globals.css` via `@theme`)
 - `next/font` — Amiri (display) + Cairo (body), Arabic-first RTL layout
 - `next/image` for responsive, lazy, AVIF/WebP-optimized images
-- Zero client-side dependencies beyond React — every effect is hand-rolled in
-  `src/components/fx/`: custom cursor, scroll progress bar, hero particle
-  canvas, scroll parallax, 3D tilt cards with glare, magnetic CTAs, count-up
-  stats — plus a CSS marquee band, film grain, ghost display words, and a
-  staged hero entrance. All of it honors `prefers-reduced-motion`.
+- **Hero**: cinematic Higgsfield macro-bee backdrop with mouse-parallax
+  depth, animated SVG bees on sinusoidal flight paths with fluttering wings
+  (`fx/FlyingBees.tsx`), golden dust particle canvas, film grain, staged
+  headline entrance.
+- **Motion**: Lenis smooth scrolling (desktop), GSAP ScrollTrigger scrubbed
+  storytelling (async-loaded), Framer Motion micro-interactions (navbar),
+  plus the hand-rolled FX in `src/components/fx/`: custom cursor, scroll
+  progress bar, mouse + scroll parallax, 3D tilt cards with glare, magnetic
+  CTAs, count-up stats, CSS marquee, film grain, ghost words, animated conic
+  card borders, glassmorphism. All of it honors `prefers-reduced-motion`.
 - Product labels: the Arabic product names are typeset in Amiri (the site's
   display font) onto Higgsfield-generated blank-label jar photos via
-  Pillow + arabic-reshaper — pixel-perfect Arabic, no AI text garbling.
+  Pillow + arabic-reshaper at native 2K resolution — pixel-perfect Arabic,
+  no AI text garbling.
 
 ## Structure
 

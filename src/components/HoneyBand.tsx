@@ -6,7 +6,7 @@ export default function HoneyBand() {
   return (
     <section
       aria-label="شعارنا"
-      className="grain relative isolate overflow-hidden bg-night py-32"
+      className="honeyband grain relative isolate overflow-hidden bg-night py-32"
     >
       <Parallax speed={0.16} className="absolute -inset-y-[22%] inset-x-0 -z-10">
         <Image
@@ -19,7 +19,7 @@ export default function HoneyBand() {
       </Parallax>
       <div className="absolute inset-0 -z-10 bg-night/55" aria-hidden="true" />
 
-      <Reveal className="relative mx-auto max-w-3xl px-5 text-center">
+      <Reveal className="honeyband-quote relative mx-auto max-w-3xl px-5 text-center">
         <p className="font-display text-3xl font-bold leading-relaxed text-cream sm:text-5xl">
           «النحلة لا تغش،
           <br />

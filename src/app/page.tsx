@@ -11,6 +11,7 @@ import Story from "@/components/Story";
 import TrustBar from "@/components/TrustBar";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import CustomCursor from "@/components/fx/CustomCursor";
+import GsapFX from "@/components/fx/GsapFX";
 import ScrollProgress from "@/components/fx/ScrollProgress";
 import { products } from "@/lib/products";
 import { site, stores } from "@/lib/site";
@@ -86,6 +87,7 @@ export default function Home() {
       />
       <CustomCursor />
       <ScrollProgress />
+      <GsapFX />
       <Navbar />
       <main>
         <Hero />

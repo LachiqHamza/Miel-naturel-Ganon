@@ -1,8 +1,10 @@
 import Image from "next/image";
 import { site, waLink } from "@/lib/site";
 import CountUp from "./fx/CountUp";
+import FlyingBees from "./fx/FlyingBees";
 import HeroParticles from "./fx/HeroParticles";
 import Magnetic from "./fx/Magnetic";
+import MouseParallax from "./fx/MouseParallax";
 import { ArrowIcon, WhatsAppIcon } from "./icons";
 
 const stats = [
@@ -34,26 +36,30 @@ export default function Hero() {
       id="top"
       className="grain relative isolate flex min-h-svh items-center overflow-hidden bg-night"
     >
-      <div className="hero-bg absolute inset-0 -z-10">
-        <Image
-          src="/images/hero-honey-jar.webp"
-          alt="برطمان عسل طبيعي فاخر يتقاطر منه العسل الذهبي بإضاءة دافئة"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center opacity-90"
-        />
-      </div>
+      {/* cinematic bee backdrop with mouse-parallax depth */}
+      <MouseParallax strength={18} className="absolute -inset-[2.5%] -z-10">
+        <div className="hero-bg absolute inset-0">
+          <Image
+            src="/images/bees-hero.webp"
+            alt="نحل العسل يعمل على أقراص الشمع الذهبية بإضاءة سينمائية دافئة"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        </div>
+      </MouseParallax>
       <div
-        className="absolute inset-0 -z-10 bg-gradient-to-l from-night/95 via-night/65 to-night/20"
+        className="absolute inset-0 -z-10 bg-gradient-to-l from-night/95 via-night/55 to-night/25"
         aria-hidden="true"
       />
       <div
-        className="absolute inset-0 -z-10 bg-[radial-gradient(120%_90%_at_75%_10%,transparent_40%,rgba(32,21,5,0.6)_100%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(120%_90%_at_75%_10%,transparent_40%,rgba(32,21,5,0.65)_100%)]"
         aria-hidden="true"
       />
 
       <HeroParticles />
+      <FlyingBees />
 
       <FloatingHex className="animate-float absolute left-[10%] top-[16%] h-24 w-24 text-amber-glow/20 max-lg:hidden" />
       <FloatingHex className="animate-float absolute bottom-[26%] left-[30%] h-12 w-12 rotate-12 text-honey/25 [animation-delay:2.2s] max-lg:hidden" />

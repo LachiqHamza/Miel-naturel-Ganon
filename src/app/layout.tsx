@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Amiri, Cairo } from "next/font/google";
 import "./globals.css";
+import SmoothScroll from "@/components/providers/SmoothScroll";
 import { site } from "@/lib/site";
 
 const amiri = Amiri({
@@ -88,7 +89,9 @@ export default function RootLayout({
       dir="rtl"
       className={`${amiri.variable} ${cairo.variable} antialiased`}
     >
-      <body className="min-h-screen">{children}</body>
+      <body className="min-h-screen">
+        <SmoothScroll>{children}</SmoothScroll>
+      </body>
     </html>
   );
 }
